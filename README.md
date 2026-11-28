@@ -26,7 +26,7 @@ The server talks to the [Aktar](https://getaktar.com) app on your Mac or Windows
 
 Nothing goes to the developer of Aktar. Here is everything the plugin runs, downloads and sends:
 
-- **What it runs and downloads:** it starts `npx -y @getaktar/cli@0.7.0 mcp`, which downloads that exact version of the CLI from npm.
+- **What it runs and downloads:** it starts `npx -y @getaktar/cli@0.8.0 mcp`, which downloads that exact version of the CLI from npm.
 - **Local connection:** the MCP server connects only to the Aktar app on your own computer, at `127.0.0.1`, with the token that `aktar login` saved in a file only you can read (`~/.config/aktar/cli.json`, or `%APPDATA%\aktar\cli.json` on Windows; `aktar logout` deletes it). Before sending the token, it checks that the app on the port is really Aktar. Your storage access keys stay in the Aktar app and are never given to the plugin.
 - **Your files and clipboard:** depending on the tool called, the server sends a file, or the file or image on your clipboard, to the Aktar app, which uploads it to the bucket you set up as a destination. These files can contain personal data, and an uploaded file can be opened by anyone with its link.
 - **Optional link shortening:** if you set up a link shortener for a destination in Aktar and its settings or a tool call ask for a short link, the Aktar app sends the file's link to that shortening service.
