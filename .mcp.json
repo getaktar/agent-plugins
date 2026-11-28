@@ -2,7 +2,7 @@
   "mcpServers": {
     "aktar": {
       "command": "npx",
-      "args": ["-y", "@getaktar/cli@0.6.0", "mcp"]
+      "args": ["-y", "@getaktar/cli@0.7.0", "mcp"]
     }
   }
 }
