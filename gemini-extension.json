@@ -1,11 +1,11 @@
 {
   "name": "aktar",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Upload files to your own S3, Cloudflare R2 or Backblaze B2 bucket through the Aktar app and get the link.",
   "mcpServers": {
     "aktar": {
       "command": "npx",
-      "args": ["-y", "@getaktar/cli@0.8.0", "mcp"]
+      "args": ["-y", "@getaktar/cli@0.9.0", "mcp"]
     }
   }
 }
