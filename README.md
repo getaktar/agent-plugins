@@ -4,7 +4,7 @@
 
 # Aktar for Claude, Cursor and Gemini CLI
 
-Let your AI agent upload files to your own Amazon S3, Cloudflare R2 or Backblaze B2 bucket and hand you the link. It can also make short and temporary links, browse a bucket and search what you uploaded before.
+Let your AI agent upload files to your own storage and hand you the link: an Amazon S3, Cloudflare R2 or Backblaze B2 bucket, a WebDAV or SFTP server, or a ShareX-style custom uploader, whatever you set up in Aktar. It can also make short links and search what you uploaded before, and for S3 buckets, make temporary links and browse the bucket.
 
 This repository is a plugin for Claude, a plugin for Cursor and an extension for Gemini CLI. All three run the same MCP server, `aktar mcp`, from the [`@getaktar/cli`](https://github.com/getaktar/cli) npm package, and add a skill that tells the agent when and how to use it.
 
@@ -12,7 +12,7 @@ This repository is a plugin for Claude, a plugin for Cursor and an extension for
 
 The server talks to the [Aktar](https://getaktar.com) app on your Mac or Windows PC, which holds your storage keys and settings. You set no API keys or environment variables in the plugin.
 
-1. Install Aktar for Mac 0.18.0 or later, or Aktar for Windows 0.11.0 or later, and add a destination (your bucket).
+1. Install Aktar for Mac 0.18.0 or later, or Aktar for Windows 0.11.0 or later, and add a destination (your bucket, server or custom uploader).
 2. In Aktar, open Settings > Integrations and turn on Allow local connections.
 3. Run `npx @getaktar/cli login` once and paste the token shown there. You need Node.js 18 or later.
 
@@ -28,7 +28,7 @@ Nothing goes to the developer of Aktar. Here is everything the plugin runs, down
 
 - **What it runs and downloads:** it starts `npx -y @getaktar/cli@0.9.0 mcp`, which downloads that exact version of the CLI from npm.
 - **Local connection:** the MCP server connects only to the Aktar app on your own computer, at `127.0.0.1`, with the token that `aktar login` saved in a file only you can read (`~/.config/aktar/cli.json`, or `%APPDATA%\aktar\cli.json` on Windows; `aktar logout` deletes it). Before sending the token, it checks that the app on the port is really Aktar. Your storage access keys stay in the Aktar app and are never given to the plugin.
-- **Your files and clipboard:** depending on the tool called, the server sends a file, or the file or image on your clipboard, to the Aktar app, which uploads it to the bucket you set up as a destination. These files can contain personal data, and an uploaded file can be opened by anyone with its link.
+- **Your files and clipboard:** depending on the tool called, the server sends a file, or the file or image on your clipboard, to the Aktar app, which uploads it to the storage you set up as a destination. These files can contain personal data, and an uploaded file can be opened by anyone with its link.
 - **Optional link shortening:** if you set up a link shortener for a destination in Aktar and its settings or a tool call ask for a short link, the Aktar app sends the file's link to that shortening service.
 - **What goes back to the AI tool:** depending on the tool called, file names, links, upload history, destination and bucket names, bucket listings and small preview images are returned to Claude, Cursor or Gemini CLI. How that tool processes and keeps them depends on its settings and its own privacy policy.
 - **What is kept:** the connection file and Aktar's upload history stay on your device. The plugin keeps nothing else. How long uploaded files and short links are kept depends on your storage provider and your shortening service.
