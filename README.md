@@ -4,7 +4,7 @@
 
 # Aktar for Claude, Cursor and Gemini CLI
 
-Let your AI agent upload files to your own storage and hand you the link: an Amazon S3, Cloudflare R2 or Backblaze B2 bucket, a WebDAV or SFTP server, or a ShareX-style custom uploader, whatever you set up in Aktar. It can also make short links and search what you uploaded before, and for S3 buckets, make temporary links and browse the bucket.
+Let your AI agent upload files to your own storage and hand you the link: an Amazon S3, Cloudflare R2 or Backblaze B2 bucket, a WebDAV, Nextcloud, SFTP, FTP or SCP server, a GitHub repository, Immich, pCloud, a local folder, Imgur or a ShareX-style custom uploader, whatever you set up in Aktar. It can also make short links and search what you uploaded before, and for S3 buckets, make temporary links and browse the bucket.
 
 This repository is a plugin for Claude, a plugin for Cursor and an extension for Gemini CLI. All three run the same MCP server, `aktar mcp`, from the [`@getaktar/cli`](https://github.com/getaktar/cli) npm package, and add a skill that tells the agent when and how to use it.
 
